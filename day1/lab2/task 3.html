@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>line</title>
+</head>
+<body>
+    <h1>Line Animation</h1>
+    <canvas id="animCanvas" width="400" height="400" style="border:1px solid gray;"></canvas>
+
+    <script>
+        let can = document.getElementById("animCanvas");
+        let ctx = can.getContext("2d");
+        let x = 0;
+        let y = 0;
+        ctx.beginPath();
+        ctx.moveTo(0, 0); 
+        ctx.strokeStyle = "brown"; 
+        ctx.lineWidth = 5;
+        let timer = setInterval(draw, 10); 
+        function draw() {
+            x += 2;
+            y += 2;
+            ctx.lineTo(x, y);
+            ctx.stroke();
+            if (x >= 400 || y >= 400) {
+                clearInterval(timer);
+                alert("animation end"); 
+            }
+        }
+    </script>
+</body>
+</html>
+
+
