@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Q2: Form (Add User)</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        input, select { margin-bottom: 10px; padding: 5px; width: 200px; display: block; }
+        button { padding: 8px 15px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>User Management</h1>
+
+    <div id="formSection">
+        <h3>Add User</h3>
+        <input type="text" id="name" placeholder="Name">
+        <input type="number" id="age" placeholder="Age">
+        <select id="sex">
+            <option value="" disabled selected>Select Sex</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+        
+        <button onclick="addUser()">Submit</button>
+        <button onclick="openTable()">View All Users</button>
+    </div>
+
+    <script>
+        function addUser() {
+            let name = document.getElementById("name").value;
+            let age = document.getElementById("age").value;
+            let sex = document.getElementById("sex").value;
+            
+            if(!name || !age || !sex) return alert("Please fill all data");
+
+            let users = JSON.parse(localStorage.getItem("usersList")) || [];
+            users.push({ name: name, age: age, sex: sex });
+            localStorage.setItem("usersList", JSON.stringify(users));
+            document.getElementById("name").value = "";
+            document.getElementById("age").value = "";
+            document.getElementById("sex").value = "";
+            openTable();
+        }
+
+        function openTable() {
+            window.open('table.html', '_blank');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Web Workers Example</title>
+</head>
+<body>
+
+<h2>Calc Worker </h2>
+<button onclick="calculate()">Calculate 10 + 5</button>
+<p id="calcResult">Result will appear here...</p>
+
+<hr>
+
+<h2>Fetch Worker</h2>
+<button onclick="fetchData()">Fetch Data</button>
+<pre id="fetchResult">Data will appear here...</pre>
+
+<script>
+    const calcWorker = new Worker("calcWorker.js");
+
+    function calculate() {
+        document.getElementById("calcResult").textContent = "Calculating...";
+        calcWorker.postMessage({
+            a: 10,
+            b: 5,
+            operation: "add"
+        });
+    }
+
+    calcWorker.onmessage = function (e) {
+        document.getElementById("calcResult").textContent =
+            "Result: " + e.data.result + " | Time: " + e.data.time;
+    };
+
+    // Fetch Worker
+    const fetchWorker = new Worker("fetchWorker.js");
+
+    function fetchData() {
+        document.getElementById("fetchResult").textContent = "Fetching...";
+        fetchWorker.postMessage(
+            "https://jsonplaceholder.typicode.com/posts/1"
+        );
+    }
+
+    fetchWorker.onmessage = function (e) {
+        document.getElementById("fetchResult").textContent =
+            JSON.stringify(e.data, null, 2);
+    };
+</script>
+
+</body>
+</html>
